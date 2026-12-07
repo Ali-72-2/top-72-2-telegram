@@ -5,7 +5,7 @@ path_db = "database/database.db"
 
 async def init_db():
     async with aiosqlite.connect(path_db) as conn:
-        await conn.execute(queries.table_product)
+        await conn.execute(queries.table_products)
         await conn.commit()
     print('База данных подключена ! ')
 
