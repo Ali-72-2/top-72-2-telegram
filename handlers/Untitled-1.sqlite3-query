@@ -1,0 +1,6 @@
+-- database: ../database/database.db
+
+SELECT * FROM product;
+
+SELECT name, FROM products pr
+INNER JOIN product_detail prd ON pr.product_id;

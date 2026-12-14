@@ -8,3 +8,4 @@ anketa_products = """
 """
 
 insert_data_anketa = "INSERT INTO anketa (name, age, phone) VALUES (?, ?, ?)"
+
