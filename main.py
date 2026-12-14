@@ -1,6 +1,6 @@
 import asyncio
 import logging
-from handlers import commands, echo, fsm_add_products, fsm_edit_products
+from handlers import commands, echo, fsm_add_products, fsm_edit_products, fsm_anketa
 from config import bot, dp
 from database import db
 from aiogram.types import BotCommand
@@ -18,11 +18,12 @@ async def set_commands():
 async def on_startup():
     await db.init_db()
     await set_commands()
-    await bot.send_message(chat_id=995712956, text='Бот включен!')
+    await bot.send_message(chat_id=6913908235, text='Бот включен!')
 
 dp.include_router(router=commands.router_commands)
 dp.include_router(router=fsm_add_products.router_fsm)
 dp.include_router(router=fsm_edit_products.router_fsm_edit)
+dp.include_router(router=fsm_anketa.router_fsm_anketa)
 # Эхо
 dp.include_router(router=echo.router_echo)
 

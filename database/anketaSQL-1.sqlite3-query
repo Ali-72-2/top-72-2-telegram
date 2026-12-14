@@ -1,0 +1,6 @@
+-- database: ./anketa.db
+
+SELECT * FROM anketa;
+SELECT last_name, something_about_you, phone_region
+FROM anketa_details
+INNER JOIN anketa on anketa_details.anketa_id = anketa.anketa_id
