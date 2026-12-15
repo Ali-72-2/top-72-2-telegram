@@ -7,11 +7,12 @@ async def init_db():
         await conn.execute(queries.table_products)
         await conn.execute(queries.table_products_detail)
         await conn.execute(queries.anketa_products)
-        await conn.execute(queries.anketa_details)  # ДОБАВИЛИ
+        await conn.execute(queries.anketa_details)
+        # ДОБАВИЛИ
         await conn.commit()
 
     print('База данных подключена!')
-    print('База данных подключена!')
+
 
 
 async def add_product_db(name, price, description, photo, category, product_id):
@@ -52,5 +53,13 @@ async def update_product_db(field, value, product_id):
     async with aiosqlite.connect(path_db) as conn:
         await conn.execute(query, (value, product_id))
         await conn.commit()
+
+async def delete_products_db(product_id):
+    async with aiosqlite.connect(path_db) as conn:
+        await conn.execute(queries.delete_product_info, (product_id,))
+        await conn.execute(queries.delete_product, (product_id,))
+        await conn.commit()
+
+    
 
     

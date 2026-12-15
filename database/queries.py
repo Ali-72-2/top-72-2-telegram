@@ -61,3 +61,12 @@ INNER JOIN products_detail prd on pr.product_id = prd.product_id;
 
 update_product = 'UPDATE {table} SET {field} = ? WHERE product_id = ?'
 
+delete_product_detail = """
+DELETE FROM products_detail
+WHERE product_id = ?
+"""
+
+delete_product = """
+DELETE FROM products
+WHERE product_id = ?
+"""

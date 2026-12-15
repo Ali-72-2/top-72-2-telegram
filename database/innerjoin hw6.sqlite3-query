@@ -1,0 +1,7 @@
+-- database: ./bot.db
+
+SELECT * FROM products_detail;
+
+SELECT name, price, category, description, products.product_id 
+FROM products
+INNER JOIN products_detail on products.product_id = products_detail.product_id;

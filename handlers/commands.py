@@ -37,6 +37,6 @@ async def get_products(message: Message):
 
     for name, price, description, category, product_id, photo in products:
         await message.answer_photo(photo=photo, 
-                            caption=f"Название - {name} \nЦена - {price} \nОписание - {description} \nКатегория - {category} \nАртикул - {product_id}",
+                                   caption=f"Название - {name} \nЦена - {price} \nОписание - {description} \nКатегория - {category} \nАртикул - {product_id}",
                             reply_markup=buttons.product_action(product_id=product_id))
         
